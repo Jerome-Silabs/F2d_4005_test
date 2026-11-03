@@ -101,6 +101,8 @@ void segment_lcd_app_init(void)
   };
 
   CMU_ClockEnable(cmuClock_LCD, true);
+  /* FG2D gates the LCD charge-pump oscillator separately from the LCD block. */
+  LCDRF->RFIMLCDCTRL_SET = LCDRF_RFIMLCDCTRL_LCDCPXOEN;
   LCD_Init(&lcd_init);
 
   LCD_SegmentEnable(1U, true);
