@@ -1,0 +1,18 @@
+# Build products
+build/
+cmake_*/build/
+*.o
+*.d
+*.out
+*.bin
+*.hex
+*.s37
+*.map
+
+# Machine-local Simplicity Studio metadata
+.slc-explorer/
+.silabsExtContext
+user.slconf
+
+# Files moved aside by project regeneration
+trashed_modified_files/

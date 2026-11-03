@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<iarProjectConnection name="Simplicity Configurator" version="1.8">
+  <files>
+    <group name="config">
+      <path>config\sl_clock_manager_oscillator_config.h</path>
+      <path>config\sl_clock_manager_tree_config.h</path>
+      <path>config\sl_sleeptimer_config.h</path>
+      <path>config\sl_board_control_config.h</path>
+      <path>config\sl_debug_swo_config.h</path>
+      <path>config\sl_device_init_dcdc_config.h</path>
+      <path>config\sl_device_init_emu_config.h</path>
+      <path>config\sl_memory_manager_region_config.h</path>
+      <path>config\sl_mx25_flash_shutdown_eusart_config.h</path>
+      <path>config\sl_core_config.h</path>
+    </group>
+    <group name="autogen">
+      <group name=".slc_state">
+        <path>autogen\.slc_state\.crc_config.crc</path>
+      </group>
+      <path>autogen\AGENTS-SLAB.md</path>
+      <path>autogen\sl_board_default_init.c</path>
+      <path>autogen\RTE_Components.h</path>
+      <path>autogen\sl_component_catalog.h</path>
+      <path>autogen\sl_event_handler.h</path>
+      <path>autogen\sl_event_handler.c</path>
+      <path>autogen\linkerfile.icf</path>
+      <path>autogen\gen.properties</path>
+    </group>
+    <group name="simplicity_sdk_2026.6.2">
+      <group name="platform_core">
+        <group name="platform">
+          <group name="Device">
+            <group name="SiliconLabs">
+              <group name="EFR32FG2D">
+                <group name="Source">
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Source\startup_efr32fg2d.c</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Source\system_efr32fg2d.c</path>
+                </group>
+                <group name="Include">
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2db010f512im48.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_acmp.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_aes.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_buram.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_burtc.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_cmu.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_dcdc.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_devinfo.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_dma_descriptor.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_dpll.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_emu.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_eusart.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_fsrco.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_gpcrc.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_gpio.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_gpio_port.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_hfrco.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_hfxo.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_i2c.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_iadc.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_icache.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_keyscan.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_lcd.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_lcdrf.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_ldma.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_ldmaxbar.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_ldmaxbar_defines.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_lesense.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_letimer.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_lfrco.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_lfxo.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_mailbox.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_mpahbram.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_msc.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_pcnt.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_pfmxpprf.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_prs.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_prs_signals.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_scratchpad.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_semailbox.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_smu.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_syscfg.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_sysrtc.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_timer.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_ulfrco.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_usart.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_vdac.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\efr32fg2d_wdog.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\em_device.h</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include\system_efr32fg2d.h</path>
+                </group>
+              </group>
+            </group>
+          </group>
+          <group name="common">
+            <group name="inc">
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_atomic.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_code_classification.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sli_code_classification.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_enum.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_assert.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_common.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_compiler.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_core.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_status.h</path>
+            </group>
+            <group name="src">
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\src\sl_assert.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\src\sl_core_cortexm.c</path>
+            </group>
+          </group>
+          <group name="service">
+            <group name="clock_manager">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\src\sl_clock_manager_init.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\src\sli_clock_manager_init_hal.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\src\sl_clock_manager_init_hal_s2.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\src\sl_clock_manager.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\src\sli_clock_manager_hal.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\src\sl_clock_manager_hal_s2.c</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\inc\sl_clock_manager_init.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\inc\sl_clock_manager.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\inc\sli_clock_manager.h</path>
+              </group>
+            </group>
+            <group name="device_manager">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\src\sl_device_clock.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\src\sl_device_dma.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\src\sl_device_gpio.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\src\sl_device_peripheral.c</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\inc\sl_device_clock.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\inc\sl_device_dma.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\inc\sl_device_gpio.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\inc\sl_device_i2c.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\inc\sl_device_peripheral.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\inc\sl_device_peripheral_types.h</path>
+              </group>
+              <group name="clocks">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\clocks\sl_device_clock_efr32xg2d.c</path>
+              </group>
+              <group name="dma">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\dma\sl_device_dma_s2.c</path>
+              </group>
+              <group name="devices">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\devices\sl_device_peripheral_hal_efr32xg2d.c</path>
+              </group>
+            </group>
+            <group name="device_init">
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_init\inc\sl_device_init_dcdc.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_init\inc\sl_device_init_emu.h</path>
+              </group>
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_init\src\sl_device_init_dcdc_s2.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_init\src\sl_device_init_emu_s2.c</path>
+              </group>
+            </group>
+            <group name="interrupt_manager">
+              <group name="inc">
+                <group name="arm">
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\service\interrupt_manager\inc\arm\cmsis_nvic_virtual.h</path>
+                </group>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\interrupt_manager\inc\sl_interrupt_manager.h</path>
+              </group>
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\interrupt_manager\src\sli_interrupt_manager.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\interrupt_manager\src\sl_interrupt_manager_cortexm.c</path>
+              </group>
+            </group>
+            <group name="memory_manager">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\src\sl_memory_manager_region.c</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\inc\sl_memory_manager_region.h</path>
+              </group>
+            </group>
+            <group name="sl_main">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sl_main\src\sl_main_init.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sl_main\src\sl_main_init_memory.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sl_main\src\sli_main_init_memory.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sl_main\src\sl_main_process_action.c</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sl_main\inc\sl_main_init.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sl_main\inc\sl_main_init_memory.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sl_main\inc\sl_main_process_action.h</path>
+              </group>
+            </group>
+            <group name="sleeptimer">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sleeptimer\src\sl_sleeptimer.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sleeptimer\src\sli_sleeptimer_hal.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sleeptimer\src\sl_sleeptimer_hal_sysrtc.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sleeptimer\src\sl_sleeptimer_hal_burtc.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sleeptimer\src\sl_sleeptimer_hal_timer.c</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sleeptimer\inc\sl_sleeptimer.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\sleeptimer\inc\sli_sleeptimer.h</path>
+              </group>
+            </group>
+            <group name="udelay">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\udelay\src\sl_udelay.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\udelay\src\sl_udelay_armv6m_iar.s</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\udelay\inc\sl_udelay.h</path>
+              </group>
+            </group>
+          </group>
+          <group name="driver">
+            <group name="debug">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\driver\debug\src\sl_debug_swo.c</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\driver\debug\inc\sl_debug_swo.h</path>
+              </group>
+            </group>
+            <group name="gpio">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\driver\gpio\src\sl_gpio.c</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\driver\gpio\inc\sl_gpio.h</path>
+              </group>
+            </group>
+          </group>
+          <group name="emlib">
+            <group name="src">
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_burtc.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_cmu.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_emu.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_eusart.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_gpio.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_lcd.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_msc.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_prs.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_system.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_timer.c</path>
+            </group>
+            <group name="inc">
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_burtc.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_cmu.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_cmu_compat.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\sli_em_cmu.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_assert.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_bus.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_common.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_ramfunc.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_version.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_core.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_core_generic.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_emu.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_eusart.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_eusart_compat.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_gpio.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_lcd.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_msc.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_msc_compat.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_prs.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_syscfg.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_system.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_system_generic.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_timer.h</path>
+            </group>
+          </group>
+          <group name="peripheral">
+            <group name="inc">
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_bus.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_eusart.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_gpio.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_prs_enums.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_prs.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_syscfg.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_sysrtc_compat.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_sysrtc_subsystem.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_sysrtc.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\peripheral_sysrtc.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\peripheral_sysrtc_compat.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_system.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_system_generic.h</path>
+            </group>
+            <group name="src">
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_eusart.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_gpio.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_prs.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_syscfg.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_sysrtc_subsystem.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_sysrtc.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_system.c</path>
+            </group>
+          </group>
+        </group>
+        <group name="hardware">
+          <group name="driver">
+            <group name="configuration_over_swo">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\hardware\driver\configuration_over_swo\src\sl_cos.c</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\hardware\driver\configuration_over_swo\inc\sl_cos.h</path>
+              </group>
+            </group>
+          </group>
+        </group>
+      </group>
+      <group name="boards">
+        <group name="hardware">
+          <group name="board">
+            <group name="src">
+              <path>simplicity_sdk_2026.6.2\boards\hardware\board\src\sl_board_init.c</path>
+              <path>simplicity_sdk_2026.6.2\boards\hardware\board\src\sl_board_control_gpio.c</path>
+            </group>
+            <group name="inc">
+              <path>simplicity_sdk_2026.6.2\boards\hardware\board\inc\sl_board_control.h</path>
+              <path>simplicity_sdk_2026.6.2\boards\hardware\board\inc\sl_board_init.h</path>
+            </group>
+          </group>
+          <group name="driver">
+            <group name="mx25_flash_shutdown">
+              <group name="src">
+                <group name="sl_mx25_flash_shutdown_eusart">
+                  <path>simplicity_sdk_2026.6.2\boards\hardware\driver\mx25_flash_shutdown\src\sl_mx25_flash_shutdown_eusart\sl_mx25_flash_shutdown.c</path>
+                </group>
+              </group>
+              <group name="inc">
+                <group name="sl_mx25_flash_shutdown_eusart">
+                  <path>simplicity_sdk_2026.6.2\boards\hardware\driver\mx25_flash_shutdown\inc\sl_mx25_flash_shutdown_eusart\sl_mx25_flash_shutdown.h</path>
+                </group>
+              </group>
+            </group>
+          </group>
+        </group>
+      </group>
+      <group name="cmsis">
+        <group name="Core">
+          <group name="Include">
+            <group name="m-profile">
+              <path>simplicity_sdk_2026.6.2\cmsis\Core\Include\m-profile\cmsis_iccarm_m.h</path>
+              <path>simplicity_sdk_2026.6.2\cmsis\Core\Include\m-profile\armv8m_mpu.h</path>
+            </group>
+            <path>simplicity_sdk_2026.6.2\cmsis\Core\Include\sli_cmsis_deprecated_aliases.h</path>
+            <path>simplicity_sdk_2026.6.2\cmsis\Core\Include\cmsis_compiler.h</path>
+            <path>simplicity_sdk_2026.6.2\cmsis\Core\Include\cmsis_version.h</path>
+            <path>simplicity_sdk_2026.6.2\cmsis\Core\Include\tz_context.h</path>
+            <path>simplicity_sdk_2026.6.2\cmsis\Core\Include\cmsis_iccarm.h</path>
+            <path>simplicity_sdk_2026.6.2\cmsis\Core\Include\core_cm33.h</path>
+          </group>
+        </group>
+      </group>
+    </group>
+    <path>app.c</path>
+    <path>segment_lcd_app.c</path>
+    <path>app.h</path>
+    <path>segment_lcd_app.h</path>
+    <path>readme.md</path>
+    <path>AGENTS.md</path>
+    <path>main.c</path>
+  </files>
+  <SimplicityStudioMetadata>
+    <metadata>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</metadata>
+  </SimplicityStudioMetadata>
+</iarProjectConnection>
