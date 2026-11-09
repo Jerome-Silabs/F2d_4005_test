@@ -3,33 +3,65 @@
 
 #include "em_cmu.h"
 #include "em_lcd.h"
-#include "sl_sleeptimer.h"
+#include "sl_udelay.h"
 
-#define LCD_CROSSPOINT_COUNT 28U
-#define SEGMENT_STEP_MS      500U
+#define SEGMENT_STEP_US 2000000U
 
-/* The seven physical SEG lines, in the order used by each COM row. */
+/* Physical LCD segment lines from the BRD4277A schematic. */
 static const uint32_t lcd_segment_bits[7] = {
   1UL << 1, 1UL << 12, 1UL << 3, 1UL << 16,
   1UL << 5, 1UL << 6, 1UL << 8
 };
 
-static uint8_t active_crosspoint;
+static const uint32_t lcd_segment_mask =
+  (1UL << 1) | (1UL << 12) | (1UL << 3) | (1UL << 16)
+  | (1UL << 5) | (1UL << 6) | (1UL << 8);
 
-static void display_crosspoint(uint8_t crosspoint_index)
+enum {
+  SEG_A = 1U << 0,
+  SEG_B = 1U << 1,
+  SEG_C = 1U << 2,
+  SEG_D = 1U << 3,
+  SEG_E = 1U << 4,
+  SEG_F = 1U << 5,
+  SEG_G = 1U << 6
+};
+
+static const uint8_t digit_patterns[10] = {
+  0U,
+  SEG_B | SEG_C,
+  SEG_A | SEG_B | SEG_G | SEG_E | SEG_D,
+  SEG_A | SEG_B | SEG_C | SEG_D | SEG_G,
+  SEG_F | SEG_G | SEG_B | SEG_C,
+  SEG_A | SEG_F | SEG_G | SEG_C | SEG_D,
+  SEG_A | SEG_F | SEG_G | SEG_E | SEG_C | SEG_D,
+  SEG_A | SEG_B | SEG_C,
+  SEG_A | SEG_B | SEG_C | SEG_D | SEG_E | SEG_F | SEG_G,
+  SEG_A | SEG_B | SEG_C | SEG_D | SEG_F | SEG_G
+};
+
+/* COM rows, in order, as wired on the BRD4277A LCD glass. */
+static const uint8_t lcd_line_letters[4][7] = {
+  { SEG_D, SEG_C, SEG_C, SEG_D, SEG_C, SEG_D, SEG_D },
+  { SEG_E, SEG_G, SEG_G, SEG_E, SEG_G, SEG_E, SEG_E },
+  { SEG_F, SEG_B, SEG_B, SEG_F, SEG_B, SEG_F, SEG_F },
+  { SEG_A, SEG_C, SEG_G, SEG_A, SEG_B, SEG_A, SEG_A }
+};
+
+static uint8_t displayed_digit = 1U;
+
+static void display_repeated_digit(uint8_t digit)
 {
-  const uint8_t active_com = crosspoint_index / 7U;
-  const uint8_t active_seg = crosspoint_index % 7U;
+  const uint8_t glyph = digit_patterns[digit];
 
   for (uint8_t com = 0U; com < 4U; ++com) {
-    uint32_t mask = 0U;
+    uint32_t bits = 0U;
     for (uint8_t seg = 0U; seg < 7U; ++seg) {
-      mask |= lcd_segment_bits[seg];
+      if ((glyph & lcd_line_letters[com][seg]) != 0U) {
+        bits |= lcd_segment_bits[seg];
+      }
     }
-    const uint32_t bits = (com == active_com)
-                          ? lcd_segment_bits[active_seg]
-                          : 0U;
-    LCD_SegmentSetLow(com, mask, bits);
+    LCD_SegmentSetLow(com, lcd_segment_mask, bits);
   }
 }
 
@@ -43,13 +75,11 @@ void segment_lcd_app_init(void)
     .mode = lcdModeChargePump,
     .chargeRedistribution = lcdChargeRedistributionEnable,
     .frameRateDivider = LCD_DEFAULT_FRAME_RATE_DIV,
-    .contrastLevel = LCD_DEFAULT_CONTRAST,
+    .contrastLevel = 23U,
     .clockPrescaler = LCD_DEFAULT_CLOCK_PRESCALER
   };
 
   CMU_ClockEnable(cmuClock_LCD, true);
-  /* FG2D gates the LCD charge-pump oscillator separately from the LCD block. */
-  LCDRF->RFIMLCDCTRL_SET = LCDRF_RFIMLCDCTRL_LCDCPXOEN;
   LCD_Init(&lcd_init);
 
   LCD_SegmentEnable(1U, true);
@@ -64,14 +94,19 @@ void segment_lcd_app_init(void)
     LCD_ComEnable(com, true);
   }
 
-  active_crosspoint = 0U;
-  display_crosspoint(active_crosspoint);
+  /* COM3 is written last in display_repeated_digit(). Use that write to
+   * synchronize all segment data from the bus clock domain into the LCD
+   * peripheral clock domain on this Series 2 device.
+   */
+  LCD_SyncStart(true, lcdLoadAddrSegd3);
+
+  displayed_digit = 1U;
+  display_repeated_digit(displayed_digit);
 }
 
 void segment_lcd_app_process_action(void)
 {
-  sl_sleeptimer_delay_millisecond(SEGMENT_STEP_MS);
-  active_crosspoint = (uint8_t)((active_crosspoint + 1U)
-                                % LCD_CROSSPOINT_COUNT);
-  display_crosspoint(active_crosspoint);
+  sl_udelay_wait(SEGMENT_STEP_US);
+  displayed_digit = (displayed_digit >= 9U) ? 1U : (uint8_t)(displayed_digit + 1U);
+  display_repeated_digit(displayed_digit);
 }
