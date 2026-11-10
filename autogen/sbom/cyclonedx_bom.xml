@@ -10,7 +10,7 @@ referenced in this SBOM.)
 -->
 <bom xmlns="http://cyclonedx.org/schema/bom/1.6" version="1">
   <metadata>
-    <timestamp>2026-11-03T15:32:11Z</timestamp>
+    <timestamp>2026-11-10T09:46:24Z</timestamp>
     <authors>
       <author>
         <name>Silicon Laboratories, Inc.</name>
@@ -25,16 +25,6 @@ referenced in this SBOM.)
       <name>Simplicity SDK Suite</name>
       <version>2026.6.2</version>
       <components>
-        <component bom-ref="silabs.simplicity_sdk:2026.6.2:board_control" type="library">
-          <name>Board Control</name>
-          <version>2026.6.2</version>
-	      <supplier>
-	        <name>Silicon Laboratories, Inc.</name>
-	      </supplier>
-          <licenses>
-            <expression>Zlib</expression>
-          </licenses>
-        </component>
         <component bom-ref="silabs.simplicity_sdk:2026.6.2:brd4277a" type="library">
           <name>BRD4277A</name>
           <version>2026.6.2</version>
@@ -65,28 +55,8 @@ referenced in this SBOM.)
             <expression>Zlib</expression>
           </licenses>
         </component>
-        <component bom-ref="silabs.simplicity_sdk:2026.6.2:dmd_memlcd" type="library">
-          <name>GLIB driver for Memory LCD</name>
-          <version>2026.6.2</version>
-	      <supplier>
-	        <name>Silicon Laboratories, Inc.</name>
-	      </supplier>
-          <licenses>
-            <expression>Zlib</expression>
-          </licenses>
-        </component>
-        <component bom-ref="silabs.simplicity_sdk:2026.6.2:glib" type="library">
-          <name>GLIB Graphics Library</name>
-          <version>2026.6.2</version>
-	      <supplier>
-	        <name>Silicon Laboratories, Inc.</name>
-	      </supplier>
-          <licenses>
-            <expression>Zlib</expression>
-          </licenses>
-        </component>
-        <component bom-ref="silabs.simplicity_sdk:2026.6.2:simple_button" type="library">
-          <name>Simple Button</name>
+        <component bom-ref="silabs.simplicity_sdk:2026.6.2:emlib_lcd" type="library">
+          <name>LCD</name>
           <version>2026.6.2</version>
 	      <supplier>
 	        <name>Silicon Laboratories, Inc.</name>
@@ -97,6 +67,16 @@ referenced in this SBOM.)
         </component>
         <component bom-ref="silabs.simplicity_sdk:2026.6.2:sl_main" type="library">
           <name>System Setup (sl_main)</name>
+          <version>2026.6.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories, Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Zlib</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.simplicity_sdk:2026.6.2:sleeptimer" type="library">
+          <name>Sleep Timer</name>
           <version>2026.6.2</version>
 	      <supplier>
 	        <name>Silicon Laboratories, Inc.</name>
@@ -135,6 +115,16 @@ referenced in this SBOM.)
             <expression>Zlib</expression>
           </licenses>
         </component>
+        <component bom-ref="silabs.simplicity_sdk:2026.6.2:board_control" type="library">
+          <name>Board Control</name>
+          <version>2026.6.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories, Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Zlib</expression>
+          </licenses>
+        </component>
         <component bom-ref="silabs.simplicity_sdk:2026.6.2:brd4002b" type="library">
           <name>BRD4002B</name>
           <version>2026.6.2</version>
@@ -157,16 +147,6 @@ referenced in this SBOM.)
         </component>
         <component bom-ref="silabs.simplicity_sdk:2026.6.2:brd4277a_config" type="library">
           <name>brd4277a config</name>
-          <version>2026.6.2</version>
-	      <supplier>
-	        <name>Silicon Laboratories, Inc.</name>
-	      </supplier>
-          <licenses>
-            <expression>Zlib</expression>
-          </licenses>
-        </component>
-        <component bom-ref="silabs.simplicity_sdk:2026.6.2:button" type="library">
-          <name>Generic Button API</name>
           <version>2026.6.2</version>
 	      <supplier>
 	        <name>Silicon Laboratories, Inc.</name>
@@ -665,16 +645,6 @@ referenced in this SBOM.)
             <expression>Zlib</expression>
           </licenses>
         </component>
-        <component bom-ref="silabs.simplicity_sdk:2026.6.2:hal_usart" type="library">
-          <name>USART</name>
-          <version>2026.6.2</version>
-	      <supplier>
-	        <name>Silicon Laboratories, Inc.</name>
-	      </supplier>
-          <licenses>
-            <expression>Zlib</expression>
-          </licenses>
-        </component>
         <component bom-ref="silabs.simplicity_sdk:2026.6.2:interrupt_manager" type="library">
           <name>Interrupt Manager</name>
           <version>2026.6.2</version>
@@ -695,26 +665,6 @@ referenced in this SBOM.)
             <expression>Zlib</expression>
           </licenses>
         </component>
-        <component bom-ref="silabs.simplicity_sdk:2026.6.2:ls013b7dh03" type="library">
-          <name>Monochrome Sharp Memory LCD</name>
-          <version>2026.6.2</version>
-	      <supplier>
-	        <name>Silicon Laboratories, Inc.</name>
-	      </supplier>
-          <licenses>
-            <expression>Zlib</expression>
-          </licenses>
-        </component>
-        <component bom-ref="silabs.simplicity_sdk:2026.6.2:memlcd_usart" type="library">
-          <name>Memory LCD with usart SPI driver</name>
-          <version>2026.6.2</version>
-	      <supplier>
-	        <name>Silicon Laboratories, Inc.</name>
-	      </supplier>
-          <licenses>
-            <expression>Zlib</expression>
-          </licenses>
-        </component>
         <component bom-ref="silabs.simplicity_sdk:2026.6.2:memory_manager_region" type="library">
           <name>Memory Manager region</name>
           <version>2026.6.2</version>
@@ -727,16 +677,6 @@ referenced in this SBOM.)
         </component>
         <component bom-ref="silabs.simplicity_sdk:2026.6.2:mx25_flash_shutdown_eusart" type="library">
           <name>MX25 Flash Shutdown with eusart</name>
-          <version>2026.6.2</version>
-	      <supplier>
-	        <name>Silicon Laboratories, Inc.</name>
-	      </supplier>
-          <licenses>
-            <expression>Zlib</expression>
-          </licenses>
-        </component>
-        <component bom-ref="silabs.simplicity_sdk:2026.6.2:simple_button_core" type="library">
-          <name>Simple Button Configuration</name>
           <version>2026.6.2</version>
 	      <supplier>
 	        <name>Silicon Laboratories, Inc.</name>
@@ -797,16 +737,6 @@ referenced in this SBOM.)
         </component>
         <component bom-ref="silabs.simplicity_sdk:2026.6.2:sl_main_process_action" type="library">
           <name>sl_main Process Action</name>
-          <version>2026.6.2</version>
-	      <supplier>
-	        <name>Silicon Laboratories, Inc.</name>
-	      </supplier>
-          <licenses>
-            <expression>Zlib</expression>
-          </licenses>
-        </component>
-        <component bom-ref="silabs.simplicity_sdk:2026.6.2:sleeptimer" type="library">
-          <name>Sleep Timer</name>
           <version>2026.6.2</version>
 	      <supplier>
 	        <name>Silicon Laboratories, Inc.</name>

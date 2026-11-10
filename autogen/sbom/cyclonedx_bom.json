@@ -3,7 +3,7 @@
   "specVersion" : "1.6",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-03T15:32:11Z",
+    "timestamp" : "2026-11-10T09:46:24Z",
     "authors" : [ {
       "name" : "Silicon Laboratories, Inc."
     } ],
@@ -22,18 +22,6 @@
       "name" : "Silicon Laboratories, Inc."
     },
     "components" : [ {
-      "scope" : "required",
-      "type" : "library",
-      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:board_control",
-      "name" : "Board Control",
-      "version" : "2026.6.2",
-      "supplier" : {
-        "name" : "Silicon Laboratories, Inc."
-      },
-      "licenses" : [ {
-        "expression" : "Zlib"
-      } ]
-    }, {
       "scope" : "required",
       "type" : "library",
       "bom-ref" : "silabs.simplicity_sdk:2026.6.2:brd4277a",
@@ -72,32 +60,8 @@
     }, {
       "scope" : "required",
       "type" : "library",
-      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:dmd_memlcd",
-      "name" : "GLIB driver for Memory LCD",
-      "version" : "2026.6.2",
-      "supplier" : {
-        "name" : "Silicon Laboratories, Inc."
-      },
-      "licenses" : [ {
-        "expression" : "Zlib"
-      } ]
-    }, {
-      "scope" : "required",
-      "type" : "library",
-      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:glib",
-      "name" : "GLIB Graphics Library",
-      "version" : "2026.6.2",
-      "supplier" : {
-        "name" : "Silicon Laboratories, Inc."
-      },
-      "licenses" : [ {
-        "expression" : "Zlib"
-      } ]
-    }, {
-      "scope" : "required",
-      "type" : "library",
-      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:simple_button",
-      "name" : "Simple Button",
+      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:emlib_lcd",
+      "name" : "LCD",
       "version" : "2026.6.2",
       "supplier" : {
         "name" : "Silicon Laboratories, Inc."
@@ -110,6 +74,18 @@
       "type" : "library",
       "bom-ref" : "silabs.simplicity_sdk:2026.6.2:sl_main",
       "name" : "System Setup (sl_main)",
+      "version" : "2026.6.2",
+      "supplier" : {
+        "name" : "Silicon Laboratories, Inc."
+      },
+      "licenses" : [ {
+        "expression" : "Zlib"
+      } ]
+    }, {
+      "scope" : "required",
+      "type" : "library",
+      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:sleeptimer",
+      "name" : "Sleep Timer",
       "version" : "2026.6.2",
       "supplier" : {
         "name" : "Silicon Laboratories, Inc."
@@ -156,6 +132,18 @@
     }, {
       "scope" : "required",
       "type" : "library",
+      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:board_control",
+      "name" : "Board Control",
+      "version" : "2026.6.2",
+      "supplier" : {
+        "name" : "Silicon Laboratories, Inc."
+      },
+      "licenses" : [ {
+        "expression" : "Zlib"
+      } ]
+    }, {
+      "scope" : "required",
+      "type" : "library",
       "bom-ref" : "silabs.simplicity_sdk:2026.6.2:brd4002b",
       "name" : "BRD4002B",
       "version" : "2026.6.2",
@@ -182,18 +170,6 @@
       "type" : "library",
       "bom-ref" : "silabs.simplicity_sdk:2026.6.2:brd4277a_config",
       "name" : "brd4277a config",
-      "version" : "2026.6.2",
-      "supplier" : {
-        "name" : "Silicon Laboratories, Inc."
-      },
-      "licenses" : [ {
-        "expression" : "Zlib"
-      } ]
-    }, {
-      "scope" : "required",
-      "type" : "library",
-      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:button",
-      "name" : "Generic Button API",
       "version" : "2026.6.2",
       "supplier" : {
         "name" : "Silicon Laboratories, Inc."
@@ -788,18 +764,6 @@
     }, {
       "scope" : "required",
       "type" : "library",
-      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:hal_usart",
-      "name" : "USART",
-      "version" : "2026.6.2",
-      "supplier" : {
-        "name" : "Silicon Laboratories, Inc."
-      },
-      "licenses" : [ {
-        "expression" : "Zlib"
-      } ]
-    }, {
-      "scope" : "required",
-      "type" : "library",
       "bom-ref" : "silabs.simplicity_sdk:2026.6.2:interrupt_manager",
       "name" : "Interrupt Manager",
       "version" : "2026.6.2",
@@ -824,30 +788,6 @@
     }, {
       "scope" : "required",
       "type" : "library",
-      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:ls013b7dh03",
-      "name" : "Monochrome Sharp Memory LCD",
-      "version" : "2026.6.2",
-      "supplier" : {
-        "name" : "Silicon Laboratories, Inc."
-      },
-      "licenses" : [ {
-        "expression" : "Zlib"
-      } ]
-    }, {
-      "scope" : "required",
-      "type" : "library",
-      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:memlcd_usart",
-      "name" : "Memory LCD with usart SPI driver",
-      "version" : "2026.6.2",
-      "supplier" : {
-        "name" : "Silicon Laboratories, Inc."
-      },
-      "licenses" : [ {
-        "expression" : "Zlib"
-      } ]
-    }, {
-      "scope" : "required",
-      "type" : "library",
       "bom-ref" : "silabs.simplicity_sdk:2026.6.2:memory_manager_region",
       "name" : "Memory Manager region",
       "version" : "2026.6.2",
@@ -862,18 +802,6 @@
       "type" : "library",
       "bom-ref" : "silabs.simplicity_sdk:2026.6.2:mx25_flash_shutdown_eusart",
       "name" : "MX25 Flash Shutdown with eusart",
-      "version" : "2026.6.2",
-      "supplier" : {
-        "name" : "Silicon Laboratories, Inc."
-      },
-      "licenses" : [ {
-        "expression" : "Zlib"
-      } ]
-    }, {
-      "scope" : "required",
-      "type" : "library",
-      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:simple_button_core",
-      "name" : "Simple Button Configuration",
       "version" : "2026.6.2",
       "supplier" : {
         "name" : "Silicon Laboratories, Inc."
@@ -946,18 +874,6 @@
       "type" : "library",
       "bom-ref" : "silabs.simplicity_sdk:2026.6.2:sl_main_process_action",
       "name" : "sl_main Process Action",
-      "version" : "2026.6.2",
-      "supplier" : {
-        "name" : "Silicon Laboratories, Inc."
-      },
-      "licenses" : [ {
-        "expression" : "Zlib"
-      } ]
-    }, {
-      "scope" : "required",
-      "type" : "library",
-      "bom-ref" : "silabs.simplicity_sdk:2026.6.2:sleeptimer",
-      "name" : "Sleep Timer",
       "version" : "2026.6.2",
       "supplier" : {
         "name" : "Silicon Laboratories, Inc."

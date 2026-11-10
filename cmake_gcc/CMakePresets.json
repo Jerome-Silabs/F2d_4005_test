@@ -8,7 +8,7 @@
     "configurePresets": [
       {
         "name": "project",
-        "displayName": "Configure memlcd_baremetal",
+        "displayName": "Configure f2d_segment_lcd",
         "generator": "Ninja Multi-Config",
         "binaryDir": "${sourceDir}/build",
         "toolchainFile": "${sourceDir}/toolchain.cmake",
@@ -20,10 +20,10 @@
     "buildPresets": [
       {
         "name": "default_config",
-        "displayName": "Build memlcd_baremetal",
+        "displayName": "Build f2d_segment_lcd",
         "configurePreset": "project",
         "configuration": "base",
-        "targets": ["memlcd_baremetal"]
+        "targets": ["f2d_segment_lcd"]
       }
     ],
     "workflowPresets": [

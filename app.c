@@ -15,6 +15,7 @@
  *
  ******************************************************************************/
 #include "segment_lcd_app.h"
+#include "lcsense_app.h"
 
 /***************************************************************************//**
  * Initialize application.
@@ -22,6 +23,7 @@
 void app_init(void)
 {
   segment_lcd_app_init();
+  lcsense_app_init();
 }
 
 /***************************************************************************//**
@@ -29,5 +31,6 @@ void app_init(void)
  ******************************************************************************/
 void app_process_action(void)
 {
-  segment_lcd_app_process_action();
+  lcsense_app_process_action();
+  segment_lcd_test_process_action();
 }

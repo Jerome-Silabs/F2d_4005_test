@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="ASCII"?>
+<model:MDescriptors xmlns:model="http://www.silabs.com/ss/Studio.ecore">
+  <descriptors name="f2d_segment_lcd">
+    <properties key="projectCommon.sdkId" value="com.silabs.sdk.stack.simplicity_sdk:2026.6.2._-421719996-"/>
+    <properties key="universalConfig.generationDirectory" value=""/>
+    <properties key="universalConfig.toolchainCompatibility" value="iar llvm gcc"/>
+    <properties key="projectCommon.boardIds" value="brd4277a:0.0.0.A05 brd4002b:0.0.0.A01"/>
+    <properties key="projectCommon.partId" value="mcu.arm.efr32.fg2d.efr32fg2db010f512im48"/>
+    <properties key="projectCommon.importModeId" value="COPY"/>
+    <properties key="universalConfig.filteredToolchains" value="iar llvm gcc"/>
+    <properties key="universalConfig.relativeWorkspacePath" value="../f2d_segment_lcd.slcw"/>
+    <properties key="projectCommon.kitId" value=""/>
+    <properties key="universalConfig.compSelProjInstanceId" value="1794303984095"/>
+  </descriptors>
+</model:MDescriptors>

@@ -20,6 +20,8 @@ readme:
 - path: readme.md
 source:
 - path: app.c
+- path: lcsense_app.c
+- path: lcsense_app_process.c
 - path: segment_lcd_app.c
 tag:
 - hwfilter:device:device_series_2
@@ -28,6 +30,8 @@ include:
 - path: .
   file_list:
   - path: app.h
+  - path: app_lcsense_config.h
+  - path: lcsense_app.h
   - path: segment_lcd_app.h
 sdk:
   vendor: silabs
@@ -40,6 +44,11 @@ component:
   vendor: silabs
   id: brd4277a
 - package: simplicity_sdk
+  instance:
+  - inst
+  vendor: silabs
+  id: cli
+- package: simplicity_sdk
   vendor: silabs
   id: clock_manager
 - package: simplicity_sdk
@@ -47,7 +56,22 @@ component:
   id: device_init
 - package: simplicity_sdk
   vendor: silabs
+  id: emlib_acmp
+- package: simplicity_sdk
+  vendor: silabs
   id: emlib_lcd
+- package: simplicity_sdk
+  vendor: silabs
+  id: emlib_lesense
+- package: simplicity_sdk
+  vendor: silabs
+  id: emlib_vdac
+- package: simplicity_sdk
+  vendor: silabs
+  id: iostream_retarget_stdio
+- package: simplicity_sdk
+  vendor: silabs
+  id: power_manager
 - package: simplicity_sdk
   vendor: silabs
   id: sl_main
@@ -66,6 +90,9 @@ autoselected_components:
   id: atomic
 - package: simplicity_sdk
   vendor: silabs
+  id: bit
+- package: simplicity_sdk
+  vendor: silabs
   id: board_control
 - package: simplicity_sdk
   vendor: silabs
@@ -76,6 +103,9 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: brd4277a_config
+- package: simplicity_sdk
+  vendor: silabs
+  id: cli_core
 - package: simplicity_sdk
   vendor: silabs
   id: clock_manager_init_hal_s2
@@ -126,9 +156,6 @@ autoselected_components:
   id: device_init_dcdc_s2
 - package: simplicity_sdk
   vendor: silabs
-  id: device_init_emu
-- package: simplicity_sdk
-  vendor: silabs
   id: device_manager
 - package: simplicity_sdk
   vendor: silabs
@@ -136,6 +163,21 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: device_peripheral_hal
+- package: simplicity_sdk
+  vendor: silabs
+  id: dma_channel
+- package: simplicity_sdk
+  vendor: silabs
+  id: dma_descriptor_allocator
+- package: simplicity_sdk
+  vendor: silabs
+  id: dma_manager
+- package: simplicity_sdk
+  vendor: silabs
+  id: dma_manager_hal_ldma
+- package: simplicity_sdk
+  vendor: silabs
+  id: dma_manager_init
 - package: simplicity_sdk
   vendor: silabs
   id: emlib_burtc
@@ -180,6 +222,9 @@ autoselected_components:
   id: enum
 - package: simplicity_sdk
   vendor: silabs
+  id: errno_error_codes
+- package: simplicity_sdk
+  vendor: silabs
   id: event_handler
 - package: simplicity_sdk
   vendor: silabs
@@ -193,6 +238,9 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: hal_gpio
+- package: simplicity_sdk
+  vendor: silabs
+  id: hal_ldma
 - package: simplicity_sdk
   vendor: silabs
   id: hal_prs
@@ -219,16 +267,66 @@ autoselected_components:
   id: hal_system_impl
 - package: simplicity_sdk
   vendor: silabs
+  id: hfxo_manager
+- package: simplicity_sdk
+  vendor: silabs
   id: interrupt_manager
 - package: simplicity_sdk
   vendor: silabs
   id: interrupt_manager_cortexm
 - package: simplicity_sdk
   vendor: silabs
+  id: iostream
+- package: simplicity_sdk
+  instance:
+  - vcom
+  vendor: silabs
+  id: iostream_eusart
+- package: simplicity_sdk
+  vendor: silabs
+  id: iostream_eusart_core
+- package: simplicity_sdk
+  vendor: silabs
+  id: iostream_uart_common
+- package: simplicity_sdk
+  vendor: silabs
+  id: memory_manager
+- package: simplicity_sdk
+  vendor: silabs
+  id: memory_manager_pool
+- package: simplicity_sdk
+  vendor: silabs
+  id: memory_manager_pool_common
+- package: simplicity_sdk
+  vendor: silabs
   id: memory_manager_region
 - package: simplicity_sdk
   vendor: silabs
+  id: memory_manager_retention_control
+- package: simplicity_sdk
+  vendor: silabs
+  id: memory_manager_retention_control_hal
+- package: simplicity_sdk
+  vendor: silabs
   id: mx25_flash_shutdown_eusart
+- package: simplicity_sdk
+  vendor: silabs
+  id: power_manager_core
+- package: simplicity_sdk
+  vendor: silabs
+  id: power_manager_core_common
+- package: simplicity_sdk
+  vendor: silabs
+  id: power_manager_core_impl_sleep_loop
+- package: simplicity_sdk
+  vendor: silabs
+  id: power_manager_core_impl_sleep_loop_common
+- package: simplicity_sdk
+  vendor: silabs
+  id: power_manager_deepsleep
+- package: simplicity_sdk
+  vendor: silabs
+  id: power_manager_handler_implementation
 - package: simplicity_sdk
   vendor: silabs
   id: sl_assert
@@ -249,7 +347,13 @@ autoselected_components:
   id: sl_main_process_action
 - package: simplicity_sdk
   vendor: silabs
+  id: sl_string
+- package: simplicity_sdk
+  vendor: silabs
   id: sleeptimer_cortexm
+- package: simplicity_sdk
+  vendor: silabs
+  id: slist
 - package: simplicity_sdk
   vendor: silabs
   id: status

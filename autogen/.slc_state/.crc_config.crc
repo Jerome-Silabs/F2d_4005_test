@@ -1,15 +1,21 @@
 #CRC Codes for initially generated config files -- do not modify!
 glib_config.h=-45783014
 sl_board_control_config.h=-1567244300
+sl_cli_config.h=1525932711
+sl_cli_config_inst.h=2034913132
 sl_clock_manager_oscillator_config.h=381077610
 sl_clock_manager_tree_config.h=-1154145279
 sl_core_config.h=-1854422791
 sl_debug_swo_config.h=-178041412
 sl_device_init_dcdc_config.h=370660055
 sl_device_init_emu_config.h=-94662422
+sl_hfxo_manager_config.h=-1473786040
+sl_iostream_eusart_vcom_config.h=1487131834
 sl_memlcd_usart_config.h=-1769635126
+sl_memory_manager_config.h=-346698454
 sl_memory_manager_region_config.h=-793745704
 sl_mx25_flash_shutdown_eusart_config.h=-1933800066
+sl_power_manager_config.h=1428040920
 sl_simple_button_btn0_config.h=-1666720402
 sl_simple_button_btn1_config.h=875756519
 sl_simple_button_config.h=1912858619

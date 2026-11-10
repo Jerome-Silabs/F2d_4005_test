@@ -2,13 +2,18 @@
 <iarProjectConnection name="Simplicity Configurator" version="1.8">
   <files>
     <group name="config">
+      <path>config\sl_cli_config_inst.h</path>
       <path>config\sl_clock_manager_oscillator_config.h</path>
       <path>config\sl_clock_manager_tree_config.h</path>
+      <path>config\sl_power_manager_config.h</path>
       <path>config\sl_sleeptimer_config.h</path>
       <path>config\sl_board_control_config.h</path>
+      <path>config\sl_cli_config.h</path>
       <path>config\sl_debug_swo_config.h</path>
       <path>config\sl_device_init_dcdc_config.h</path>
-      <path>config\sl_device_init_emu_config.h</path>
+      <path>config\sl_hfxo_manager_config.h</path>
+      <path>config\sl_iostream_eusart_vcom_config.h</path>
+      <path>config\sl_memory_manager_config.h</path>
       <path>config\sl_memory_manager_region_config.h</path>
       <path>config\sl_mx25_flash_shutdown_eusart_config.h</path>
       <path>config\sl_core_config.h</path>
@@ -19,10 +24,24 @@
       </group>
       <path>autogen\AGENTS-SLAB.md</path>
       <path>autogen\sl_board_default_init.c</path>
+      <path>autogen\sl_cli_command_table.c</path>
+      <path>autogen\sl_cli_command_table.html</path>
+      <path>autogen\sl_cli_handles.h</path>
+      <path>autogen\sl_cli_instances.c</path>
+      <path>autogen\sl_cli_instances.h</path>
+      <path>autogen\sli_cli_hooks.c</path>
       <path>autogen\RTE_Components.h</path>
       <path>autogen\sl_component_catalog.h</path>
+      <path>autogen\sl_dma_manager_instances.c</path>
+      <path>autogen\sl_dma_manager_instances.h</path>
       <path>autogen\sl_event_handler.h</path>
       <path>autogen\sl_event_handler.c</path>
+      <path>autogen\sl_iostream_handles.h</path>
+      <path>autogen\sl_iostream_handles.c</path>
+      <path>autogen\sl_iostream_init_instances.h</path>
+      <path>autogen\sl_iostream_init_eusart_instances.c</path>
+      <path>autogen\sl_iostream_init_eusart_instances.h</path>
+      <path>autogen\sl_power_manager_handler.c</path>
       <path>autogen\linkerfile.icf</path>
       <path>autogen\gen.properties</path>
     </group>
@@ -94,6 +113,7 @@
           <group name="common">
             <group name="inc">
               <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_atomic.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_bit.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_code_classification.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sli_code_classification.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_enum.h</path>
@@ -101,14 +121,44 @@
               <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_common.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_compiler.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_core.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_string.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_slist.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\common\inc\sl_status.h</path>
+            </group>
+            <group name="errno_error_codes">
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\common\errno_error_codes\inc\errno_error_codes.h</path>
+              </group>
             </group>
             <group name="src">
               <path>simplicity_sdk_2026.6.2\platform_core\platform\common\src\sl_assert.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\common\src\sl_core_cortexm.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\src\sl_string.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\common\src\sl_slist.c</path>
             </group>
           </group>
           <group name="service">
+            <group name="cli">
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\inc\sl_cli.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\inc\sl_cli_types.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\inc\sl_cli_command.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\inc\sl_cli_input.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\inc\sl_cli_tokenize.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\inc\sl_cli_arguments.h</path>
+              </group>
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\src\sl_cli_input.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\src\sl_cli_tokenize.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\src\sl_cli_command.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\src\sl_cli.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\src\sl_cli_io.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\src\sl_cli_arguments.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\src\sli_cli_arguments.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\src\sli_cli_input.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\cli\src\sli_cli_io.h</path>
+              </group>
+            </group>
             <group name="clock_manager">
               <group name="src">
                 <path>simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\src\sl_clock_manager_init.c</path>
@@ -152,11 +202,30 @@
             <group name="device_init">
               <group name="inc">
                 <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_init\inc\sl_device_init_dcdc.h</path>
-                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_init\inc\sl_device_init_emu.h</path>
               </group>
               <group name="src">
                 <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_init\src\sl_device_init_dcdc_s2.c</path>
-                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\device_init\src\sl_device_init_emu_s2.c</path>
+              </group>
+            </group>
+            <group name="dma_manager">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\dma_manager\src\sl_dma_manager.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\dma_manager\src\sli_dma_manager_internal.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\dma_manager\src\sl_dma_manager_hal_ldma.c</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\dma_manager\inc\sl_dma_manager.h</path>
+              </group>
+            </group>
+            <group name="hfxo_manager">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\hfxo_manager\src\sl_hfxo_manager.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\hfxo_manager\src\sl_hfxo_manager_hal_s2.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\hfxo_manager\src\sli_hfxo_manager_internal.h</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\hfxo_manager\inc\sl_hfxo_manager.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\hfxo_manager\inc\sli_hfxo_manager.h</path>
               </group>
             </group>
             <group name="interrupt_manager">
@@ -171,12 +240,58 @@
                 <path>simplicity_sdk_2026.6.2\platform_core\platform\service\interrupt_manager\src\sl_interrupt_manager_cortexm.c</path>
               </group>
             </group>
+            <group name="iostream">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\src\sl_iostream.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\src\sl_iostream_eusart.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\src\sl_iostream_retarget_stdio.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\src\sl_iostream_uart.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\src\sl_iostream_dmadrv.c</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\inc\sl_iostream.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\inc\sli_iostream.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\inc\sl_iostream_eusart.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\inc\sl_iostream_uart.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\inc\sli_iostream_uart.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\inc\sli_iostream_dmadrv.h</path>
+              </group>
+            </group>
             <group name="memory_manager">
               <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\src\sl_memory_manager.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\src\sl_memory_manager_dynamic_reservation.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\src\sli_memory_manager_common.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\src\sl_memory_manager_retarget.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\src\sli_memory_manager.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\src\sl_memory_manager_pool.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\src\sl_memory_manager_pool_common.c</path>
                 <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\src\sl_memory_manager_region.c</path>
               </group>
               <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\inc\sl_memory_manager.h</path>
                 <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\inc\sl_memory_manager_region.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\inc\sli_memory_manager_retention_control.h</path>
+              </group>
+            </group>
+            <group name="power_manager">
+              <group name="src">
+                <group name="common">
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\src\common\sl_power_manager_em4.c</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\src\common\sl_power_manager_common.c</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\src\common\sli_power_manager_common_private.h</path>
+                </group>
+                <group name="sleep_loop">
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\src\sleep_loop\sl_power_manager_hal_s2.c</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\src\sleep_loop\sl_power_manager.c</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\src\sleep_loop\sl_power_manager_debug.c</path>
+                  <path>simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\src\sleep_loop\sli_power_manager_private.h</path>
+                </group>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\inc\sl_power_manager.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\inc\sl_power_manager_debug.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\inc\sli_power_manager.h</path>
               </group>
             </group>
             <group name="sl_main">
@@ -224,6 +339,18 @@
                 <path>simplicity_sdk_2026.6.2\platform_core\platform\driver\debug\inc\sl_debug_swo.h</path>
               </group>
             </group>
+            <group name="dma_channel">
+              <group name="src">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\driver\dma_channel\src\sl_dma_channel.c</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\driver\dma_channel\src\sl_dma_descriptor_allocator.c</path>
+              </group>
+              <group name="inc">
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\driver\dma_channel\inc\sl_dma_channel.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\driver\dma_channel\inc\sl_dma_channel_device.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\driver\dma_channel\inc\sli_dma_channel.h</path>
+                <path>simplicity_sdk_2026.6.2\platform_core\platform\driver\dma_channel\inc\sl_dma_descriptor_allocator.h</path>
+              </group>
+            </group>
             <group name="gpio">
               <group name="src">
                 <path>simplicity_sdk_2026.6.2\platform_core\platform\driver\gpio\src\sl_gpio.c</path>
@@ -235,18 +362,22 @@
           </group>
           <group name="emlib">
             <group name="src">
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_acmp.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_burtc.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_cmu.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_emu.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_eusart.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_gpio.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_lcd.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_lesense.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_msc.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_prs.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_system.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_timer.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\src\em_vdac.c</path>
             </group>
             <group name="inc">
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_acmp.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_burtc.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_cmu.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_cmu_compat.h</path>
@@ -263,6 +394,7 @@
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_eusart_compat.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_gpio.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_lcd.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_lesense.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_msc.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_msc_compat.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_prs.h</path>
@@ -270,6 +402,7 @@
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_system.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_system_generic.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_timer.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc\em_vdac.h</path>
             </group>
           </group>
           <group name="peripheral">
@@ -277,6 +410,7 @@
               <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_bus.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_eusart.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_gpio.h</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_ldma.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_prs_enums.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_prs.h</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc\sl_hal_syscfg.h</path>
@@ -291,6 +425,7 @@
             <group name="src">
               <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_eusart.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_gpio.c</path>
+              <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_ldma.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_prs.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_syscfg.c</path>
               <path>simplicity_sdk_2026.6.2\platform_core\platform\peripheral\src\sl_hal_sysrtc_subsystem.c</path>
@@ -358,14 +493,18 @@
       </group>
     </group>
     <path>app.c</path>
+    <path>lcsense_app.c</path>
+    <path>lcsense_app_process.c</path>
     <path>segment_lcd_app.c</path>
     <path>app.h</path>
+    <path>app_lcsense_config.h</path>
+    <path>lcsense_app.h</path>
     <path>segment_lcd_app.h</path>
     <path>readme.md</path>
     <path>AGENTS.md</path>
     <path>main.c</path>
   </files>
   <SimplicityStudioMetadata>
-    <metadata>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</metadata>
+    <metadata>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</metadata>
   </SimplicityStudioMetadata>
 </iarProjectConnection>

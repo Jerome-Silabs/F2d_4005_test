@@ -234,13 +234,18 @@
                     <state>SL_CODE_COMPONENT_CLOCK_MANAGER=clock_manager</state>
                     <state>SL_COMPONENT_CATALOG_PRESENT=1</state>
                     <state>SL_CODE_COMPONENT_DEVICE_PERIPHERAL=device_peripheral</state>
+                    <state>SL_CODE_COMPONENT_DMA_CHANNEL=dma_channel</state>
+                    <state>SL_CODE_COMPONENT_DMA_MANAGER=dma_manager</state>
                     <state>SL_CODE_COMPONENT_GPIO=gpio</state>
                     <state>SL_CODE_COMPONENT_HAL_COMMON=hal_common</state>
                     <state>SL_CODE_COMPONENT_HAL_GPIO=hal_gpio</state>
+                    <state>SL_CODE_COMPONENT_HAL_LDMA=hal_ldma</state>
                     <state>SL_CODE_COMPONENT_HAL_SYSRTC=hal_sysrtc</state>
                     <state>SL_CODE_COMPONENT_INTERRUPT_MANAGER=interrupt_manager</state>
                     <state>CMSIS_NVIC_VIRTUAL=1</state>
                     <state>CMSIS_NVIC_VIRTUAL_HEADER_FILE="cmsis_nvic_virtual.h"</state>
+                    <state>SL_CODE_COMPONENT_MEMORY_MANAGER=memory_manager</state>
+                    <state>SL_CODE_COMPONENT_POWER_MANAGER=power_manager</state>
                     <state>SL_CODE_COMPONENT_CORE=core</state>
                     <state>SL_CODE_COMPONENT_SLEEPTIMER=sleeptimer</state>
                 </option>
@@ -374,6 +379,8 @@
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\common\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\boards\hardware\board\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\cli\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\cli\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\cmsis\Core\Include</state>
@@ -383,14 +390,25 @@
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\driver\debug\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\device_init\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\driver\dma_channel\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\dma_manager\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\dma_manager\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\common\errno_error_codes\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\driver\gpio\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\hfxo_manager\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\hfxo_manager\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\interrupt_manager\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\interrupt_manager\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\interrupt_manager\inc\arm</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\boards\hardware\driver\mx25_flash_shutdown\inc\sl_mx25_flash_shutdown_eusart</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\src\common</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\src\sleep_loop</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\sl_main\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\sl_main\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\sleeptimer\inc</state>
@@ -582,13 +600,18 @@
                     <state>SL_CODE_COMPONENT_CLOCK_MANAGER=clock_manager</state>
                     <state>SL_COMPONENT_CATALOG_PRESENT=1</state>
                     <state>SL_CODE_COMPONENT_DEVICE_PERIPHERAL=device_peripheral</state>
+                    <state>SL_CODE_COMPONENT_DMA_CHANNEL=dma_channel</state>
+                    <state>SL_CODE_COMPONENT_DMA_MANAGER=dma_manager</state>
                     <state>SL_CODE_COMPONENT_GPIO=gpio</state>
                     <state>SL_CODE_COMPONENT_HAL_COMMON=hal_common</state>
                     <state>SL_CODE_COMPONENT_HAL_GPIO=hal_gpio</state>
+                    <state>SL_CODE_COMPONENT_HAL_LDMA=hal_ldma</state>
                     <state>SL_CODE_COMPONENT_HAL_SYSRTC=hal_sysrtc</state>
                     <state>SL_CODE_COMPONENT_INTERRUPT_MANAGER=interrupt_manager</state>
                     <state>CMSIS_NVIC_VIRTUAL=1</state>
                     <state>CMSIS_NVIC_VIRTUAL_HEADER_FILE="cmsis_nvic_virtual.h"</state>
+                    <state>SL_CODE_COMPONENT_MEMORY_MANAGER=memory_manager</state>
+                    <state>SL_CODE_COMPONENT_POWER_MANAGER=power_manager</state>
                     <state>SL_CODE_COMPONENT_CORE=core</state>
                     <state>SL_CODE_COMPONENT_SLEEPTIMER=sleeptimer</state>
                 </option>
@@ -689,6 +712,8 @@
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\Device\SiliconLabs\EFR32FG2D\Include</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\common\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\boards\hardware\board\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\cli\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\cli\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\clock_manager\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\cmsis\Core\Include</state>
@@ -698,14 +723,25 @@
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\driver\debug\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\device_manager\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\device_init\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\driver\dma_channel\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\dma_manager\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\dma_manager\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\emlib\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\common\errno_error_codes\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\driver\gpio\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\peripheral\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\hfxo_manager\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\hfxo_manager\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\interrupt_manager\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\interrupt_manager\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\interrupt_manager\inc\arm</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\iostream\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\memory_manager\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\boards\hardware\driver\mx25_flash_shutdown\inc\sl_mx25_flash_shutdown_eusart</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\inc</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\src\common</state>
+                    <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\power_manager\src\sleep_loop</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\sl_main\inc</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\sl_main\src</state>
                     <state>$PROJ_DIR$\simplicity_sdk_2026.6.2\platform_core\platform\service\sleeptimer\inc</state>
@@ -1134,6 +1170,24 @@
         <name>Simplicity Configurator</name>
         <file>
             <name>$PROJ_DIR$\AGENTS.md</name>
+            <excluded>
+                <configuration>Default</configuration>
+            </excluded>
+            <excluded>
+                <configuration>Default</configuration>
+            </excluded>
+            <excluded>
+                <configuration>Default</configuration>
+            </excluded>
+            <excluded>
+                <configuration>Default</configuration>
+            </excluded>
+            <excluded>
+                <configuration>Default</configuration>
+            </excluded>
+            <excluded>
+                <configuration>Default</configuration>
+            </excluded>
             <excluded>
                 <configuration>Default</configuration>
             </excluded>
