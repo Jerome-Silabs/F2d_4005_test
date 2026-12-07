@@ -119,89 +119,6 @@ static void print_and_pad(const char *string,
 
 /***************************************************************************//**
  * @brief
- *   Get a string representation of an argument type
- *
- * @param[in] type
- *   The argument type to be translated.
- *
- * @return
- *   A pointer to the string.
- ******************************************************************************/
-static const char *get_arg_type_string(sl_cli_argument_type_t type)
-{
-  const char *str;
-
-  switch (type) {
-    case SL_CLI_ARG_UINT8:
-      str = "uint8";
-      break;
-    case SL_CLI_ARG_UINT16:
-      str = "uint16";
-      break;
-    case SL_CLI_ARG_UINT32:
-      str = "uint32";
-      break;
-    case SL_CLI_ARG_INT8:
-      str = "int8";
-      break;
-    case SL_CLI_ARG_INT16:
-      str = "int16";
-      break;
-    case SL_CLI_ARG_INT32:
-      str = "int32";
-      break;
-    case SL_CLI_ARG_STRING:
-      str = "string";
-      break;
-    case SL_CLI_ARG_HEX:
-      str = "hex";
-      break;
-    case SL_CLI_ARG_UINT8OPT:
-      str = "uint8opt";
-      break;
-    case SL_CLI_ARG_UINT16OPT:
-      str = "uint16opt";
-      break;
-    case SL_CLI_ARG_UINT32OPT:
-      str = "uint32opt";
-      break;
-    case SL_CLI_ARG_INT8OPT:
-      str = "int8opt";
-      break;
-    case SL_CLI_ARG_INT16OPT:
-      str = "int16opt";
-      break;
-    case SL_CLI_ARG_INT32OPT:
-      str = "int32opt";
-      break;
-    case SL_CLI_ARG_STRINGOPT:
-      str = "stringopt";
-      break;
-    case SL_CLI_ARG_HEXOPT:
-      str = "hexopt";
-      break;
-    case SL_CLI_ARG_ADDITIONAL:
-      str = "additional";
-      break;
-    case SL_CLI_ARG_WILDCARD:
-      str = "wildcard";
-      break;
-    case SL_CLI_ARG_GROUP:
-      str = "group";
-      break;
-    case SL_CLI_ARG_END:
-      str = "end";
-      break;
-    default:
-      str = "unknown";
-      break;
-  }
-
-  return str;
-}
-
-/***************************************************************************//**
- * @brief
  *   Print out the available commands in the given command table and their
  *   argument list and help description. Line length on terminal is assumed to
  *   be given by the SL_CLI_TERMINAL_LINE_LENGTH #define or larger.
@@ -215,44 +132,54 @@ static void cmd_help_command(const sl_cli_command_entry_t *cmd_entry)
   print_and_pad("", SL_CLI_HELP_CMD_PRE);
   print_and_pad(cmd_entry->name, SL_CLI_HELP_CMD_SIZE);
   sli_cli_io_printf(cmd_entry->command->help);
-  sli_cli_io_printf(SL_CLI_EOL_STRING);
 
-  // Print argument list
-  const sl_cli_argument_type_t *arg_type_list;
-  arg_type_list = cmd_entry->command->arg_type_list;
-  if (arg_type_list[0] == SL_CLI_ARG_GROUP ||  arg_type_list[0] == SL_CLI_ARG_END) {
-    // Do not do anything. No arguments to print
-  } else {
-    const char *arg_help = cmd_entry->command->arg_help;
-    int arg_no = 0;
-    int arg_help_ofs = -1;
-    int arg_help_length = strlen(arg_help);
-    while (arg_type_list[arg_no] != SL_CLI_ARG_END) {
-      const char *arg_str;
-      arg_str = get_arg_type_string(arg_type_list[arg_no]);
-      if (arg_help_length > 0) {
-        arg_help_ofs++;
-      }
-      if (arg_type_list[arg_no] != SL_CLI_ARG_ADDITIONAL) {
-        print_and_pad("", SL_CLI_HELP_CMD_PRE);
-        print_and_pad("", SL_CLI_HELP_CMD_SIZE);
-        sli_cli_io_printf("[");
-        sli_cli_io_printf("%s", (strcmp(arg_str, "wildcard") == 0) ? "*" : arg_str);
-        if (arg_type_list[arg_no + 1] == SL_CLI_ARG_ADDITIONAL) {
-          sli_cli_io_putchar('+');
-        }
-        sli_cli_io_printf("] ");
-        if ((arg_help_length > 0) && (arg_help[arg_help_ofs] != SL_CLI_UNIT_SEPARATOR_CHAR)) {
-          while ((arg_help[arg_help_ofs] != SL_CLI_UNIT_SEPARATOR_CHAR) &&  (arg_help_ofs < arg_help_length)) {
-            sli_cli_io_putchar(arg_help[arg_help_ofs]);
-            arg_help_ofs++;
-          }
-        }
-        sli_cli_io_printf(SL_CLI_EOL_STRING);
-      }
-      arg_no++;
-    }
+  // Print argument help and any additional command-specific help lines.
+  const sl_cli_argument_type_t *arg_type_list = cmd_entry->command->arg_type_list;
+  const char *arg_help = cmd_entry->command->arg_help;
+  bool has_arguments = (arg_type_list[0] != SL_CLI_ARG_GROUP)
+                       && (arg_type_list[0] != SL_CLI_ARG_END);
+  bool first_segment = true;
+  size_t line_length = SL_CLI_HELP_CMD_PRE
+                       + ((strlen(cmd_entry->name) > SL_CLI_HELP_CMD_SIZE)
+                          ? strlen(cmd_entry->name) : SL_CLI_HELP_CMD_SIZE)
+                       + strlen(cmd_entry->command->help);
+  size_t continuation_indent = SL_CLI_HELP_CMD_PRE
+                               + SL_CLI_HELP_CMD_SIZE + 4U;
+
+  if ((!has_arguments) || (arg_help == NULL) || (*arg_help == '\0')) {
+    sli_cli_io_printf(SL_CLI_EOL_STRING);
+    return;
   }
+
+  while (*arg_help != '\0') {
+    const char *separator = strchr(arg_help, SL_CLI_UNIT_SEPARATOR_CHAR);
+    size_t segment_length = (separator != NULL)
+                            ? (size_t)(separator - arg_help)
+                            : strlen(arg_help);
+
+    if (segment_length > 0U) {
+      if (first_segment
+          && (line_length + 2U + segment_length <= SL_CLI_TERMINAL_LINE_LENGTH)) {
+        sli_cli_io_printf("  ");
+        line_length += 2U;
+      } else {
+        sli_cli_io_printf(SL_CLI_EOL_STRING);
+        print_and_pad("", continuation_indent);
+        line_length = continuation_indent;
+      }
+      for (size_t char_no = 0U; char_no < segment_length; char_no++) {
+        sli_cli_io_printf("%c", arg_help[char_no]);
+      }
+      line_length += segment_length;
+      first_segment = false;
+    }
+
+    if (separator == NULL) {
+      break;
+    }
+    arg_help = separator + 1;
+  }
+  sli_cli_io_printf(SL_CLI_EOL_STRING);
 }
 
 #else

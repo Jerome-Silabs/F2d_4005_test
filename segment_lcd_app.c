@@ -146,6 +146,27 @@ void segment_lcd_show_zero(void)
   display_digit_masks(glyphs);
 }
 
+void segment_lcd_show_count(int32_t count)
+{
+  uint8_t glyphs[4];
+  uint32_t magnitude;
+
+  if (count < 0) {
+    magnitude = (uint32_t)(-(int64_t)count) % 1000U;
+    glyphs[0] = SEG_G;
+    glyphs[1] = digit_patterns[(magnitude / 100U) % 10U];
+    glyphs[2] = digit_patterns[(magnitude / 10U) % 10U];
+    glyphs[3] = digit_patterns[magnitude % 10U];
+  } else {
+    magnitude = (uint32_t)count % 10000U;
+    glyphs[0] = digit_patterns[(magnitude / 1000U) % 10U];
+    glyphs[1] = digit_patterns[(magnitude / 100U) % 10U];
+    glyphs[2] = digit_patterns[(magnitude / 10U) % 10U];
+    glyphs[3] = digit_patterns[magnitude % 10U];
+  }
+  display_digit_masks(glyphs);
+}
+
 void segment_lcd_show_calibration(void)
 {
   const uint8_t glyphs[4] = { GLYPH_C, GLYPH_A, GLYPH_L, 0U };
@@ -167,6 +188,11 @@ void segment_lcd_test_stop(void)
 {
   lcd_test_phase = LCD_TEST_STOPPED;
   segment_lcd_show_zero();
+}
+
+bool segment_lcd_test_is_active(void)
+{
+  return lcd_test_phase != LCD_TEST_STOPPED;
 }
 
 void segment_lcd_test_process_action(void)

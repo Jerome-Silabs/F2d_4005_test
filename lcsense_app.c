@@ -38,6 +38,9 @@
 #define LCSENSE_CALIBRATION_DELAY_STEP_DEFAULT         5U
 #define LCSENSE_CALIBRATION_SAMPLES_DEFAULT            8U
 #define LCSENSE_CALIBRATION_SCAN_RATE_DEFAULT          25U
+#define LCSENSE_SEQUENCE_CAPTURE_MAX                  128U
+#define LCSENSE_SEQUENCE_PATTERN_MAX                  16U
+#define LCSENSE_SEQUENCE_STABLE_SCANS                 1U
 
 #ifndef LCSENSE_EVAL_COUNTER
 #define LCSENSE_EVAL_COUNTER 0U
@@ -142,6 +145,24 @@ static volatile uint32_t debug_ch0_timing;
 static volatile uint16_t lc_rebound_count[3];
 static volatile uint16_t debug_raw_count[LCSENSE_CHANNEL_COUNT];
 static uint8_t result_channel_index;
+static volatile bool sequence_learning;
+static bool auto_calibration_active;
+static volatile bool sequence_capture_overflow;
+static volatile uint8_t sequence_channel_count = LCSENSE_CHANNEL_COUNT;
+static volatile uint8_t sequence_capture_length;
+static volatile uint8_t sequence_capture_previous;
+static volatile bool sequence_capture_previous_valid;
+static volatile uint8_t sequence_capture_candidate;
+static volatile uint8_t sequence_capture_candidate_count;
+static volatile uint8_t sequence_capture[LCSENSE_SEQUENCE_CAPTURE_MAX];
+static uint8_t learned_sequence[LCSENSE_SEQUENCE_PATTERN_MAX];
+static uint8_t learned_sequence_length;
+static uint8_t learned_channel_count = LCSENSE_CHANNEL_COUNT;
+static int8_t learned_sequence_index = -1;
+static uint8_t sequence_runtime_previous;
+static bool sequence_runtime_previous_valid;
+static uint8_t sequence_runtime_candidate;
+static uint8_t sequence_runtime_candidate_count;
 
 static void clock_init(void);
 static void gpio_init(void);
@@ -151,7 +172,12 @@ static void lesense_init(void);
 static void lesense_decoder_init(void);
 static void mode_button_callback(uint8_t int_no, void *context);
 
-static void lcsense_calibration_run(void);
+static bool lcsense_calibration_run(uint8_t channel_count, bool auto_select);
+static void lcsense_calibration_measure_point(uint8_t vref,
+                                              uint8_t delay,
+                                              uint8_t channel_count,
+                                              uint16_t average[LCSENSE_CHANNEL_COUNT]);
+static void sequence_learning_start(uint8_t channel_count);
 static void acmp_vref_set(uint8_t vref_div, uint8_t vref_source);
 static void measurement_settings_apply(void);
 static void measurement_sleep_start(void);
@@ -161,25 +187,50 @@ static void cli_get(sl_cli_command_arg_t *args);
 static void cli_set(sl_cli_command_arg_t *args);
 static void cli_start(sl_cli_command_arg_t *args);
 static void cli_stop(sl_cli_command_arg_t *args);
+static bool sequence_learned_pattern_find(void);
+static bool sequence_scanres_is_usable(uint8_t scanres);
+static void sequence_runtime_process(uint8_t scanres);
+static void sequence_channels_apply(uint8_t channel_count);
 
 static const sl_cli_command_info_t command_info_info =
   SL_CLI_COMMAND(cli_info, "Show device status and all LC settings", "", {
     SL_CLI_ARG_END,
   });
 static const sl_cli_command_info_t command_info_get =
-  SL_CLI_COMMAND(cli_get, "Read LC settings", "parameter", {
+  SL_CLI_COMMAND(cli_get, "Read LC settings", "parameter\x1f"
+                 "all | calibration.all | measure.all\x1f"
+                 "calibration.vref_source | calibration.vref_range\x1f"
+                 "calibration.delay_range | calibration.samples\x1f"
+                 "calibration.rate | measure.vref_source | measure.vref\x1f"
+                 "measure.delay | measure.rate | measure.evaluation\x1f"
+                 "measure.thresholds | measure.window", {
     SL_CLI_ARG_STRING, SL_CLI_ARG_END,
   });
 static const sl_cli_command_info_t command_info_set =
-  SL_CLI_COMMAND(cli_set, "Change LC settings", "parameter\x1fvalues...", {
+  SL_CLI_COMMAND(cli_set, "Change LC settings", "parameter\x1f"
+                 "values...\x1f"
+                 "Parameters:\x1f"
+                 "defaults\x1f"
+                 "calibration.vref_source 2v5|1v25\x1f"
+                 "calibration.vref_range min max step\x1f"
+                 "calibration.delay_range min max step\x1f"
+                 "calibration.samples/rate value\x1f"
+                 "measure.vref_source 2v5|1v25\x1f"
+                 "measure.vref/delay/rate value\x1f"
+                 "measure.evaluation threshold|sliding-window\x1f"
+                 "measure.thresholds ch0 ch1 ch2\x1f"
+                 "measure.window size init0 init1 init2\x1f"
+                 "measure.from_calibration <CSV>\x1f"
+                 "CSV: source,vref,delay_ticks,delay_ns,ch0,ch1,ch2\x1f"
+                 "free_ch,free_count,damped_count,delta", {
     SL_CLI_ARG_STRING, SL_CLI_ARG_STRINGOPT, SL_CLI_ARG_END,
   });
 static const sl_cli_command_info_t command_info_start =
-  SL_CLI_COMMAND(cli_start, "Start calibration, measurement, or LCD segment test", "calibration|measure|lcd_test", {
-    SL_CLI_ARG_STRING, SL_CLI_ARG_END,
+  SL_CLI_COMMAND(cli_start, "Start a supported operation", "Usage: calibration [2|3 auto]|measure|sequence 2|3|lcd_test", {
+    SL_CLI_ARG_STRING, SL_CLI_ARG_ADDITIONAL, SL_CLI_ARG_END,
   });
 static const sl_cli_command_info_t command_info_stop =
-  SL_CLI_COMMAND(cli_stop, "Stop the LCD test", "lcd_test", {
+  SL_CLI_COMMAND(cli_stop, "Stop calibration, sequence learning, or LCD test", "calibration|sequence|lcd_test", {
     SL_CLI_ARG_STRING, SL_CLI_ARG_END,
   });
 
@@ -236,7 +287,7 @@ void LESENSE_IRQHandler(void)
 
   LESENSE_IntClear(flags);
 
-  if ((flags & LESENSE_IF_RESOF) != 0U) {
+  if ((flags & (LESENSE_IF_SCANDONE | LESENSE_IF_RESOF)) != 0U) {
     while ((LESENSE_StatusGet() & LESENSE_STATUS_RESFIFOV) != 0U) {
       uint16_t count = (uint16_t)LESENSE_ScanResultDataGet();
       debug_scanres = (uint8_t)LESENSE->SCANRES;
@@ -250,7 +301,7 @@ void LESENSE_IRQHandler(void)
             calibration_active = false;
           }
         }
-      } else {
+      } else if (!sequence_learning) {
         uint8_t result_channel = result_channel_index;
 
         debug_raw_count[result_channel] = count;
@@ -258,12 +309,49 @@ void LESENSE_IRQHandler(void)
 
         result_channel_index =
           (uint8_t)((result_channel + 1U)
-                    % LCSENSE_CHANNEL_COUNT);
+                    % sequence_channel_count);
       }
     }
   }
-   if ((flags & LESENSE_IF_DEC) != 0U) {
-    app_request_detection();
+
+  /* SCANDONE samples the complete per-scan bitmask. RESOF is only a FIFO
+   * overflow fallback for draining data; it is too sparse for sequence learn. */
+  if ((flags & LESENSE_IF_SCANDONE) != 0U) {
+    uint8_t scanres = (uint8_t)LESENSE_ScanResultGet();
+
+    if (sequence_learning) {
+      uint8_t mask = (uint8_t)((1U << sequence_channel_count) - 1U);
+      scanres &= mask;
+      if (!sequence_scanres_is_usable(scanres)) {
+        sequence_capture_candidate_count = 0U;
+      } else if (scanres == sequence_capture_candidate) {
+        if (sequence_capture_candidate_count < LCSENSE_SEQUENCE_STABLE_SCANS) {
+          ++sequence_capture_candidate_count;
+        }
+      } else {
+        sequence_capture_candidate = scanres;
+        sequence_capture_candidate_count = 1U;
+      }
+      if ((sequence_capture_candidate_count >= LCSENSE_SEQUENCE_STABLE_SCANS)
+          && (!sequence_capture_previous_valid
+              || (scanres != sequence_capture_previous))) {
+        if (sequence_capture_length < LCSENSE_SEQUENCE_CAPTURE_MAX) {
+          sequence_capture[sequence_capture_length++] = scanres;
+          sequence_capture_previous = scanres;
+          sequence_capture_previous_valid = true;
+        } else {
+          sequence_capture_overflow = true;
+          sequence_learning = false;
+        }
+      }
+    } else if (learned_sequence_length != 0U) {
+      sequence_runtime_process(scanres);
+    }
+  }
+  if (((flags & LESENSE_IF_DEC) != 0U)
+      && !sequence_learning
+      && (learned_sequence_length == 0U)) {
+    app_request_step(1);
   }
 }
 
@@ -539,6 +627,182 @@ static void lesense_decoder_init(void)
     lesense_sliding_window_decoder_init();
   }
 }
+
+/* A sequence is accepted only when its prefix repeats consistently at least
+ * twice. The capture starts at an arbitrary point in the target rotation. */
+static bool sequence_learned_pattern_find(void)
+{
+  uint8_t length = sequence_capture_length;
+  uint8_t best_period = 0U;
+  uint8_t best_repetitions = 0U;
+  uint8_t best_start = 0U;
+  uint8_t minimum_period = (sequence_channel_count == 2U) ? 2U : 3U;
+  uint8_t minimum_unique_masks = (sequence_channel_count == 2U) ? 2U : 3U;
+
+  /* Find a short cycle that repeats several times anywhere in the capture.
+   * Other valid SCANRES changes may occur before or after this clean segment. */
+  for (uint8_t period = minimum_period;
+       period <= LCSENSE_SEQUENCE_PATTERN_MAX;
+       ++period) {
+    if ((uint16_t)period * 3U > length) {
+      continue;
+    }
+    for (uint8_t start = 0U;
+         (uint16_t)start + ((uint16_t)period * 3U) <= length;
+         ++start) {
+      uint8_t unique_count = 0U;
+
+      for (uint8_t i = 0U; i < period; ++i) {
+        bool seen = false;
+        for (uint8_t prior = 0U; prior < i; ++prior) {
+          if (sequence_capture[start + i]
+              == sequence_capture[start + prior]) {
+            seen = true;
+            break;
+          }
+        }
+        if (!seen) {
+          ++unique_count;
+        }
+      }
+      if (unique_count < minimum_unique_masks) {
+        continue;
+      }
+
+      uint8_t repetitions = 1U;
+      bool repeat_matches = true;
+      while (repeat_matches
+             && ((uint16_t)start
+                 + ((uint16_t)(repetitions + 1U) * period) <= length)) {
+        for (uint8_t i = 0U; i < period; ++i) {
+          if (sequence_capture[start + i]
+              != sequence_capture[start + (repetitions * period) + i]) {
+            repeat_matches = false;
+            break;
+          }
+        }
+        if (repeat_matches) {
+          ++repetitions;
+        }
+      }
+      if ((repetitions > best_repetitions)
+          || ((repetitions == best_repetitions)
+              && (repetitions >= 3U)
+              && ((best_period == 0U) || (period < best_period)))) {
+        best_period = period;
+        best_repetitions = repetitions;
+        best_start = start;
+      }
+    }
+  }
+
+  if ((best_period != 0U) && (best_repetitions >= 3U)) {
+    learned_sequence_length = best_period;
+    for (uint8_t i = 0U; i < best_period; ++i) {
+      learned_sequence[i] = sequence_capture[best_start + i];
+    }
+    learned_sequence_index = -1;
+    sequence_runtime_previous_valid = false;
+    sequence_runtime_candidate_count = 0U;
+    return true;
+  }
+
+  learned_sequence_length = 0U;
+  return false;
+}
+
+static bool sequence_scanres_is_usable(uint8_t scanres)
+{
+  /* With two coils, simultaneous detection is an overlap region, not a
+   * directional state. Keep multi-bit states when learning three coils. */
+  return (sequence_channel_count != 2U) || ((scanres & 0x03U) != 0x03U);
+}
+
+static void sequence_runtime_process(uint8_t scanres)
+{
+  uint8_t mask = (uint8_t)((1U << sequence_channel_count) - 1U);
+  uint8_t next;
+  uint8_t previous;
+
+  scanres &= mask;
+  if (!sequence_scanres_is_usable(scanres)) {
+    sequence_runtime_candidate_count = 0U;
+    return;
+  }
+  if (scanres == sequence_runtime_candidate) {
+    if (sequence_runtime_candidate_count < LCSENSE_SEQUENCE_STABLE_SCANS) {
+      ++sequence_runtime_candidate_count;
+    }
+  } else {
+    sequence_runtime_candidate = scanres;
+    sequence_runtime_candidate_count = 1U;
+  }
+  if (sequence_runtime_candidate_count < LCSENSE_SEQUENCE_STABLE_SCANS) {
+    return;
+  }
+  if (sequence_runtime_previous_valid
+      && (scanres == sequence_runtime_previous)) {
+    return;
+  }
+  sequence_runtime_previous = scanres;
+  sequence_runtime_previous_valid = true;
+
+  if (learned_sequence_index < 0) {
+    for (uint8_t i = 0U; i < learned_sequence_length; ++i) {
+      if (learned_sequence[i] == scanres) {
+        learned_sequence_index = (int8_t)i;
+        break;
+      }
+    }
+    return;
+  }
+
+  next = (uint8_t)(((uint8_t)learned_sequence_index + 1U)
+                   % learned_sequence_length);
+  previous = (uint8_t)(((uint8_t)learned_sequence_index
+                        + learned_sequence_length - 1U)
+                       % learned_sequence_length);
+  if (scanres == learned_sequence[next]) {
+    learned_sequence_index = (int8_t)next;
+    if (next == 0U) {
+      app_request_step(1);
+    }
+  } else if (scanres == learned_sequence[previous]) {
+    learned_sequence_index = (int8_t)previous;
+    if ((uint8_t)learned_sequence_index == learned_sequence_length - 1U) {
+      app_request_step(-1);
+    }
+  } else {
+    /* Re-synchronize after skipped or noisy SCANRES values. */
+    learned_sequence_index = -1;
+    for (uint8_t i = 0U; i < learned_sequence_length; ++i) {
+      if (learned_sequence[i] == scanres) {
+        learned_sequence_index = (int8_t)i;
+        break;
+      }
+    }
+  }
+}
+
+static void sequence_channels_apply(uint8_t channel_count)
+{
+  LESENSE_ScanStop();
+  while ((LESENSE_StatusGet() & LESENSE_STATUS_RUNNING) != 0U) {
+  }
+  LESENSE_DecoderStop();
+  LESENSE_IntDisable(LESENSE_IEN_DEC);
+  sequence_channel_count = channel_count;
+  for (uint8_t channel = 0U; channel < LCSENSE_CHANNEL_COUNT; ++channel) {
+    LESENSE_ChannelEnable(channel, channel < channel_count, true);
+  }
+  while (LESENSE->SYNCBUSY != 0U) {
+  }
+  LESENSE_ResultBufferClear();
+  LESENSE_IntClear(_LESENSE_IF_MASK);
+  result_channel_index = 0U;
+  LESENSE_IntEnable(LESENSE_IEN_SCANDONE | LESENSE_IEN_RESOF);
+  LESENSE_ScanStart();
+}
 static void lesense_counter_evaluation_init(void)
 {
   LESENSE_ChannelThresSet(LCSENSE_CHANNEL0,
@@ -655,7 +919,8 @@ while (LESENSE->SYNCBUSY != 0U) {
   }
   
 LESENSE_IntClear(_LESENSE_IF_MASK);
-LESENSE_IntEnable(LESENSE_IEN_RESOF | LESENSE_IEN_DEC);
+LESENSE_IntEnable(LESENSE_IEN_SCANDONE | LESENSE_IEN_RESOF
+                  | LESENSE_IEN_DEC);
 NVIC_ClearPendingIRQ(LESENSE_IRQn);
 NVIC_EnableIRQ(LESENSE_IRQn);
 
@@ -698,16 +963,27 @@ static void measurement_settings_apply(void)
 
   lesense_evaluation_init();
 
+  for (uint8_t channel = 0U; channel < LCSENSE_CHANNEL_COUNT; ++channel) {
+    LESENSE_ChannelEnable(channel, true, true);
+  }
+  sequence_channel_count = LCSENSE_CHANNEL_COUNT;
+
   LESENSE_ResultBufferClear();
   LESENSE_IntClear(_LESENSE_IF_MASK);
   result_channel_index = 0U;
   LESENSE->CMD_SET = LESENSE_CMD_DECODE;
+  LESENSE_IntEnable(LESENSE_IEN_DEC);
   LESENSE_ScanStart();
+
+  if (learned_sequence_length != 0U) {
+    sequence_channels_apply(learned_channel_count);
+  }
 }
 
 static void measurement_sleep_start(void)
 {
   measurement_settings_apply();
+  segment_lcd_show_count(lcsense_detection_count_get());
   printf("Measurement active in EM2. VCOM RX is configured for 9600 baud.\r\n");
   (void)fflush(stdout);
 
@@ -781,8 +1057,8 @@ static void cli_info(sl_cli_command_arg_t *args)
   (void)args;
   cli_note_active();
   printf("FG2D LC sense\r\n");
-  printf("detections=%lu raw=%u,%u,%u\r\n",
-         (unsigned long)lcsense_detection_count_get(),
+  printf("detections=%ld raw=%u,%u,%u\r\n",
+         (long)lcsense_detection_count_get(),
          debug_raw_count[0], debug_raw_count[1], debug_raw_count[2]);
   cli_print_calibration_settings();
   cli_print_measure_settings();
@@ -1022,47 +1298,211 @@ static void cli_set(sl_cli_command_arg_t *args)
 
 static void cli_start(sl_cli_command_arg_t *args)
 {
+  int argument_count = sl_cli_get_argument_count(args);
   const char *mode = sl_cli_get_argument_string(args, 0U);
+  const char *option = (argument_count > 1)
+                       ? sl_cli_get_argument_string(args, 1U) : NULL;
+  const char *auto_option = (argument_count > 2)
+                            ? sl_cli_get_argument_string(args, 2U) : NULL;
   cli_note_active();
+  if ((mode == NULL) || (*mode == '\0')) {
+    printf("Usage: start calibration [2|3 auto]|measure|sequence 2|3|lcd_test\r\n");
+    return;
+  }
   if (strcmp(mode, "calibration") == 0) {
+    if ((option != NULL) || (auto_option != NULL)) {
+      uint8_t channel_count;
+      if (((strcmp(option != NULL ? option : "", "2") != 0)
+           && (strcmp(option != NULL ? option : "", "3") != 0))
+          || (auto_option == NULL)
+          || (strcmp(auto_option, "auto") != 0)) {
+        printf("Usage: start calibration 2|3 auto\r\n");
+        return;
+      }
+      if (sequence_learning || auto_calibration_active) {
+        printf("A calibration or sequence operation is already active.\r\n");
+        return;
+      }
+      channel_count = (uint8_t)strtoul(option, NULL, 10);
+      segment_lcd_test_stop();
+      printf("Starting automatic %u-LC calibration. Keep the target stationary during the sweep.\r\n",
+             channel_count);
+      (void)fflush(stdout);
+      segment_lcd_show_calibration();
+      if (lcsense_calibration_run(channel_count, true)) {
+        auto_calibration_active = true;
+        printf("Static calibration applied. Rotate the target several full turns in one direction, then use 'stop calibration'.\r\n");
+        sequence_learning_start(channel_count);
+      } else {
+        auto_calibration_active = false;
+        printf("Automatic calibration found no usable separation; previous measurement settings restored.\r\n");
+        segment_lcd_show_count(lcsense_detection_count_get());
+      }
+      return;
+    }
     segment_lcd_test_stop();
     printf("Starting calibration; keep target conditions unchanged.\r\n");
     (void)fflush(stdout);
     segment_lcd_show_calibration();
-    lcsense_calibration_run();
+    (void)lcsense_calibration_run(LCSENSE_CHANNEL_COUNT, false);
     printf("Calibration complete.\r\n");
-    segment_lcd_show_zero();
+    segment_lcd_show_count(lcsense_detection_count_get());
   } else if (strcmp(mode, "measure") == 0) {
     segment_lcd_test_stop();
     measurement_sleep_start();
   } else if (strcmp(mode, "lcd_test") == 0) {
     segment_lcd_test_start();
     printf("LCD test started. Use 'stop lcd_test' to stop it.\r\n");
+  } else if (strcmp(mode, "sequence") == 0) {
+    if ((option == NULL)
+        || ((strcmp(option, "2") != 0) && (strcmp(option, "3") != 0))) {
+      printf("Usage: start sequence 2|3\r\n");
+      return;
+    }
+    auto_calibration_active = false;
+    sequence_learning_start((uint8_t)strtoul(option, NULL, 10));
   } else {
-    printf("Usage: start calibration|measure|lcd_test\r\n");
+    printf("Usage: start calibration [2|3 auto]|measure|sequence 2|3|lcd_test\r\n");
   }
+}
+
+static void sequence_learning_start(uint8_t channel_count)
+{
+  if (sequence_learning) {
+    printf("Sequence learning is already active. Use 'stop sequence'.\r\n");
+    return;
+  }
+  sequence_channel_count = channel_count;
+  sequence_capture_length = 0U;
+  sequence_capture_previous_valid = false;
+  sequence_capture_candidate_count = 0U;
+  sequence_capture_overflow = false;
+  sequence_runtime_previous_valid = false;
+  sequence_runtime_candidate_count = 0U;
+  learned_sequence_length = 0U;
+  sequence_channels_apply(sequence_channel_count);
+  sequence_learning = true;
+  segment_lcd_show_count(lcsense_detection_count_get());
+  printf("Sequence learning for %u LC started. Rotate the target several full turns in one direction, then use 'stop %s'.\r\n",
+         channel_count,
+         auto_calibration_active ? "calibration" : "sequence");
 }
 
 static void cli_stop(sl_cli_command_arg_t *args)
 {
   const char *target = sl_cli_get_argument_string(args, 0U);
+  bool automatic = auto_calibration_active;
   cli_note_active();
   if (strcmp(target, "lcd_test") == 0) {
     segment_lcd_test_stop();
+    segment_lcd_show_count(lcsense_detection_count_get());
     printf("LCD test stopped; display reset to 0000.\r\n");
+  } else if ((strcmp(target, "sequence") == 0)
+             || (strcmp(target, "calibration") == 0)) {
+    if ((strcmp(target, "calibration") == 0) && !automatic) {
+      printf("No automatic calibration sequence is active.\r\n");
+      return;
+    }
+    if (!sequence_learning) {
+      printf("No sequence capture is active. The static calibration sweep cannot be interrupted.\r\n");
+      return;
+    }
+    sequence_learning = false;
+    LESENSE_ScanStop();
+    while ((LESENSE_StatusGet() & LESENSE_STATUS_RUNNING) != 0U) {
+    }
+    if (sequence_capture_overflow) {
+      learned_sequence_length = 0U;
+      printf("%sSequence capture overflowed; repeat with fewer target turns.\r\n",
+             automatic ? "Automatic calibration: " : "");
+      measurement_settings_apply();
+    } else if (!sequence_learned_pattern_find()) {
+      printf("%sNo repeating SCANRES sequence found in %u transitions. Captured masks:",
+             automatic ? "Automatic calibration: " : "",
+             sequence_capture_length);
+      for (uint8_t i = 0U; i < sequence_capture_length; ++i) {
+        printf(" %u", sequence_capture[i]);
+      }
+      printf("\r\nRepeat several full turns in one direction.\r\n");
+      measurement_settings_apply();
+    } else {
+      learned_channel_count = sequence_channel_count;
+      sequence_channels_apply(sequence_channel_count);
+      printf("%sLearned %u-LC SCANRES sequence:",
+             automatic ? "Automatic calibration complete. " : "",
+             sequence_channel_count);
+      for (uint8_t i = 0U; i < learned_sequence_length; ++i) {
+        printf(" %u", learned_sequence[i]);
+      }
+      if (sequence_channel_count == 2U) {
+        printf("\r\n2-LC cycle counting enabled; direction is not available.\r\n");
+      } else {
+        printf("\r\nOnline counting enabled: forward turns increment, reverse turns decrement.\r\n");
+      }
+    }
+    auto_calibration_active = false;
   } else {
-    printf("Usage: stop lcd_test\r\n");
+    printf("Usage: stop calibration|sequence|lcd_test\r\n");
   }
 }
 
-/*
- * Print one CSV line per VREFDIV/sample-delay point.  The three LC counters
- * are averaged at every point.  The largest count is the free LC, while the
- * smallest count is the most damped LC.
- */
-static void lcsense_calibration_run(void)
+static void lcsense_calibration_measure_point(
+  uint8_t vref,
+  uint8_t delay,
+  uint8_t channel_count,
+  uint16_t average[LCSENSE_CHANNEL_COUNT])
+{
+  lcsense_calibration_vref_set(vref);
+  lcsense_calibration_delay_set(delay);
+  for (uint8_t channel = 0U; channel < LCSENSE_CHANNEL_COUNT; ++channel) {
+    average[channel] = 0U;
+  }
+
+  for (uint8_t channel = 0U; channel < channel_count; ++channel) {
+    for (uint8_t other = 0U; other < LCSENSE_CHANNEL_COUNT; ++other) {
+      LESENSE_ChannelEnable(other, false, true);
+    }
+    LESENSE_ChannelEnable(channel, true, true);
+    while (LESENSE->SYNCBUSY != 0U) {
+    }
+
+    LESENSE_ResultBufferClear();
+    LESENSE_IntClear(LESENSE_IF_SCANDONE | LESENSE_IF_RESOF);
+    calibration_channel = channel;
+    calibration_sum[channel] = 0U;
+    calibration_samples = 0U;
+    calibration_active = true;
+    calibration_collecting = true;
+    LESENSE_ScanStart();
+    while (calibration_active) {
+    }
+    LESENSE_ScanStop();
+    while ((LESENSE_StatusGet() & LESENSE_STATUS_RUNNING) != 0U) {
+    }
+    calibration_active = false;
+    calibration_collecting = false;
+    average[channel] = (uint16_t)(calibration_sum[channel]
+                                  / settings.calibration_samples);
+  }
+}
+
+/* Measure the stationary target over VREF and delay settings. Auto mode
+ * selects the shortest delay with at least 90% of the best observed margin,
+ * then chooses the middle qualifying VREF and the midpoint count threshold. */
+static bool lcsense_calibration_run(uint8_t channel_count, bool auto_select)
 {
   uint16_t average[LCSENSE_CHANNEL_COUNT];
+  uint16_t delay_margin[256] = { 0U };
+  uint16_t best_margin = 0U;
+  uint8_t selected_delay = 0U;
+  uint8_t selected_vref = 0U;
+  uint8_t qualifying_vrefs[64];
+  uint8_t qualifying_count = 0U;
+  bool selected = !auto_select;
+
+  if ((channel_count < 2U) || (channel_count > LCSENSE_CHANNEL_COUNT)) {
+    return false;
+  }
   LESENSE_ScanStop();
   while ((LESENSE_StatusGet() & LESENSE_STATUS_RUNNING) != 0U) {
   }
@@ -1071,16 +1511,12 @@ static void lcsense_calibration_run(void)
   LESENSE_ResultBufferClear();
   (void)LESENSE_ScanFreqSet(0U, settings.calibration_scan_rate_hz);
 
-  printf(
-    "vref_source,vref_div,delay_ticks,delay_ns,ch0,ch1,ch2,free_ch,free_count,"
-    "damped_count,delta\r\n");
+  printf("vref_source,vref_div,delay_ticks,delay_ns,ch0,ch1,ch2,free_ch,free_count,damped_count,delta\r\n");
   (void)fflush(stdout);
 
   for (uint16_t vref = settings.calibration_vref_min;
        vref <= settings.calibration_vref_max;
        vref += settings.calibration_vref_step) {
-    lcsense_calibration_vref_set((uint8_t)vref);
-
     for (uint16_t delay = settings.calibration_delay_min;
          delay <= settings.calibration_delay_max;
          delay += settings.calibration_delay_step) {
@@ -1088,52 +1524,13 @@ static void lcsense_calibration_run(void)
       uint16_t free_count;
       uint16_t damped_count;
 
-      lcsense_calibration_delay_set((uint8_t)delay);
-      for (uint8_t channel = 0U;
-           channel < LCSENSE_CHANNEL_COUNT;
-           ++channel) {
-        /*
-         * Measure one physical LC at a time. FIFO data has no channel tag,
-         * so this is the only unambiguous way to associate a raw count with
-         * CH0, CH1, or CH2.
-         */
-        for (uint8_t other = 0U;
-            other < LCSENSE_CHANNEL_COUNT;
-            ++other) {
-          LESENSE_ChannelEnable(other, false, true);
-        }
-        LESENSE_ChannelEnable(channel, true, true);
-        while (LESENSE->SYNCBUSY != 0U) {
-        }
-
-        LESENSE_ResultBufferClear();
-        LESENSE_IntClear(_LESENSE_IF_RESOF_MASK);
-        calibration_channel = channel;
-        calibration_sum[channel] = 0U;
-        calibration_samples = 0U;
-        calibration_active = true;
-        calibration_collecting = true;
-
-        LESENSE_ScanStart();
-        while (calibration_active) {
-        }
-
-        LESENSE_ScanStop();
-        while ((LESENSE_StatusGet() & LESENSE_STATUS_RUNNING) != 0U) {
-        }
-        calibration_active = false;
-        calibration_collecting = false;
-
-        average[channel] = (uint16_t)(
-          calibration_sum[channel]
-          / settings.calibration_samples);
-      }
-
+      lcsense_calibration_measure_point((uint8_t)vref,
+                                        (uint8_t)delay,
+                                        channel_count,
+                                        average);
       free_count = average[0];
       damped_count = average[0];
-      for (uint8_t channel = 1U;
-           channel < LCSENSE_CHANNEL_COUNT;
-           ++channel) {
+      for (uint8_t channel = 1U; channel < channel_count; ++channel) {
         if (average[channel] > free_count) {
           free_count = average[channel];
           free_channel = channel;
@@ -1142,21 +1539,111 @@ static void lcsense_calibration_run(void)
           damped_count = average[channel];
         }
       }
-
-      printf(
-        "%s,%u,%u,%lu,%u,%u,%u,%u,%u,%u,%u\r\n",
-        vref_source_name(settings.calibration_vref_source),
-        vref,
-        delay,
-        (unsigned long)(((uint32_t)delay + 1U) * 200U),
-        average[0],
-        average[1],
-        average[2],
-        free_channel,
-        free_count,
-        damped_count,
-        (uint16_t)(free_count - damped_count));
+      uint16_t margin = (uint16_t)(free_count - damped_count);
+      if (margin > delay_margin[delay]) {
+        delay_margin[delay] = margin;
+      }
+      if (margin > best_margin) {
+        best_margin = margin;
+      }
+      printf("%s,%u,%u,%lu,%u,%u,%u,%u,%u,%u,%u\r\n",
+             vref_source_name(settings.calibration_vref_source),
+             vref,
+             delay,
+             (unsigned long)(((uint32_t)delay + 1U) * 200U),
+             average[0],
+             average[1],
+             average[2],
+             free_channel,
+             free_count,
+             damped_count,
+             margin);
       (void)fflush(stdout);
+    }
+  }
+
+  if (auto_select && (best_margin != 0U)) {
+    bool delay_found = false;
+    for (uint16_t delay = settings.calibration_delay_min;
+         delay <= settings.calibration_delay_max;
+         delay += settings.calibration_delay_step) {
+      if (((uint32_t)delay_margin[delay] * 100U)
+          >= ((uint32_t)best_margin * 90U)) {
+        selected_delay = (uint8_t)delay;
+        delay_found = true;
+        break;
+      }
+    }
+
+    if (delay_found) {
+      uint16_t best_delay_margin = delay_margin[selected_delay];
+      for (uint16_t vref = settings.calibration_vref_min;
+           vref <= settings.calibration_vref_max;
+           vref += settings.calibration_vref_step) {
+        uint8_t free_channel = 0U;
+        uint16_t free_count;
+        uint16_t damped_count;
+        uint16_t margin;
+
+        lcsense_calibration_measure_point((uint8_t)vref,
+                                          selected_delay,
+                                          channel_count,
+                                          average);
+        free_count = average[0];
+        damped_count = average[0];
+        for (uint8_t channel = 1U; channel < channel_count; ++channel) {
+          if (average[channel] > free_count) {
+            free_count = average[channel];
+            free_channel = channel;
+          }
+          if (average[channel] < damped_count) {
+            damped_count = average[channel];
+          }
+        }
+        (void)free_channel;
+        margin = (uint16_t)(free_count - damped_count);
+        if (((uint32_t)margin * 100U)
+            >= ((uint32_t)best_delay_margin * 90U)) {
+          qualifying_vrefs[qualifying_count++] = (uint8_t)vref;
+        }
+      }
+      if (qualifying_count != 0U) {
+        selected_vref = qualifying_vrefs[(qualifying_count - 1U) / 2U];
+        lcsense_calibration_measure_point(selected_vref,
+                                          selected_delay,
+                                          channel_count,
+                                          average);
+        uint16_t free_count = average[0];
+        uint16_t damped_count = average[0];
+        for (uint8_t channel = 1U; channel < channel_count; ++channel) {
+          if (average[channel] > free_count) {
+            free_count = average[channel];
+          }
+          if (average[channel] < damped_count) {
+            damped_count = average[channel];
+          }
+        }
+        if (free_count > damped_count) {
+          uint16_t threshold = (uint16_t)(((uint32_t)free_count
+                                           + damped_count + 1U) / 2U);
+          settings.measure_vref_source = settings.calibration_vref_source;
+          settings.measure_vref_div = selected_vref;
+          settings.measure_delay_ticks = selected_delay;
+          settings.measure_evaluation = LCSENSE_EVAL_COUNTER;
+          for (uint8_t channel = 0U;
+               channel < LCSENSE_CHANNEL_COUNT;
+               ++channel) {
+            settings.measure_threshold[channel] = threshold;
+            settings.measure_window_init[channel] = threshold;
+          }
+          selected = true;
+          printf("AUTO selected: vref=%u delay=%u ticks threshold=%u margin=%u; shortest delay within 90%% of best margin.\r\n",
+                 selected_vref,
+                 selected_delay,
+                 threshold,
+                 (uint16_t)(free_count - damped_count));
+        }
+      }
     }
   }
 
@@ -1175,9 +1662,7 @@ static void lcsense_calibration_run(void)
                                    settings.measure_window_init[channel]);
     }
   }
-  for (uint8_t channel = 0U;
-       channel < LCSENSE_CHANNEL_COUNT;
-       ++channel) {
+  for (uint8_t channel = 0U; channel < LCSENSE_CHANNEL_COUNT; ++channel) {
     LESENSE_ChannelEnable(channel, true, true);
   }
   while (LESENSE->SYNCBUSY != 0U) {
@@ -1187,6 +1672,10 @@ static void lcsense_calibration_run(void)
   result_channel_index = 0U;
   LESENSE->CMD_SET = LESENSE_CMD_DECODE;
   LESENSE_ScanStart();
+  if (learned_sequence_length != 0U) {
+    sequence_channels_apply(learned_channel_count);
+  }
+  return selected;
 }
 
 void lcsense_app_init(void)

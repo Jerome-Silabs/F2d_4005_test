@@ -86,9 +86,9 @@
 #define SL_CLI_HELP_CMD_PRE                2
 
 // <o SL_CLI_HELP_CMD_SIZE> Size of command name
-// <i> Default: "30"
+// <i> Default: "12"
 // <i> Define the size of command names when printing help messages.
-#define SL_CLI_HELP_CMD_SIZE               30
+#define SL_CLI_HELP_CMD_SIZE               12
 
 // <q SL_CLI_LOCAL_ECHO> Enable local echo
 // <i> Default: 1
