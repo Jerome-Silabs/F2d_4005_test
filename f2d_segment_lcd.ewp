@@ -1218,6 +1218,12 @@
             <excluded>
                 <configuration>Default</configuration>
             </excluded>
+            <excluded>
+                <configuration>Default</configuration>
+            </excluded>
+            <excluded>
+                <configuration>Default</configuration>
+            </excluded>
         </file>
     </group>
 </project>
